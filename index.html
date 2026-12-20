@@ -7,13 +7,16 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+    <video class="video" loop autoplay muted playsinline></video>
+
     <form class="weatherForm">
         <input type="text" class="cityInput" placeholder="Enter a city...">
         <button type="submit">Get Weather</button>
     </form>
 
     <div class="card" style="display: none;">
-        <p class="timeDisplay">00:00 PM</time></p>
+        <p class="timeDisplay">00:00 PM</p>
         <h1 class="cityDisplay">Nanjing</h1>
         <p class="tempDisplay">30°C</p>
         <p class="humidityDisplay">Humidity: 75%</p>
@@ -21,7 +24,7 @@
         <p class="weatherEmoji">☀️</p>
         <p class="errorMessage">Please Enter a City</p>
     </div>
-    <script src="config.js"></script>
-    <script src="index.js"></script>
+
+    <script type="module" src="index.js"></script>
 </body>
 </html>

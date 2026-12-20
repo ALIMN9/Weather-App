@@ -1,46 +1,66 @@
-body{
+body {
     display: flex;
     flex-direction: column;
     align-items: center;
     position: relative;
     margin: 0;
+    padding: 0 15px;
+    box-sizing: border-box;
     font-family: Arial, Helvetica, sans-serif;
-   background: radial-gradient(
-        ellipse at top left, 
-        white 0px, 
-        yellow 50px, 
-        yellow 60px,      
-        rgb(38, 134, 245) 50%  
-    );
-    background-attachment: fixed;
+    background-color: #16222a;
     min-height: 100vh;
 }
-.weatherForm{
-    padding: 30px;
+
+.video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: -1;
+    pointer-events: none;
 }
-.cityInput{
-    padding: 10px;
-    margin: 10px;
-    font-size: 2rem;
+
+.weatherForm {
+    padding: 30px 0;
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    max-width: 650px;
+    justify-content: center;
+    z-index: 1;
+}
+
+.cityInput {
+    padding: 10px 20px;
+    font-size: 1.5rem;
     font-weight: bold;
     border: 3px solid rgba(0, 0, 0, 0.41);
     border-radius: 50px;
-    width: 300px;
+    width: 100%;
+    max-width: 350px;
+    box-sizing: border-box;
 }
-button[type="submit"]{
+
+button[type="submit"] {
     padding: 10px 20px;
     font-weight: bold;
-    font-size: 1.7rem;
-    color: hsl(0, 0%, 100%);
+    font-size: 1.5rem;
+    min-width: max-content;
+    color: white;
     border: none;
     border-radius: 30px;
     background-color: hsla(120, 64%, 40%, 0.918);
     cursor: pointer;
+    white-space: nowrap;
 }
-button[type="submit"]:hover{
+
+button[type="submit"]:hover {
     background-color: hsl(120, 71%, 35%);
 }
-.card{
+
+.card {
     background: rgba(255, 255, 255, 0.3); 
     backdrop-filter: blur(10px);         
     border: 1px solid rgba(255, 255, 255, 0.5); 
@@ -48,51 +68,134 @@ button[type="submit"]:hover{
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); 
     padding: 50px;
     min-width: 300px;
+    max-width: 90%;
     display: flex;
     flex-direction: column;
     align-items: center;
+    z-index: 1;
+    box-sizing: border-box;
 }
-h1{
+
+h1 {
     font-size: 3.5rem;
-    margin: 0;
-    margin-bottom: 25px;
+    margin: 0 0 25px 0;
 }
-p{
+
+p {
     font-size: 1.2rem;
     margin: 5px 0;
-    
 }
-.cityDisplay,.tempDisplay{
+
+.cityDisplay,
+.tempDisplay {
     font-size: 3.5rem;
     font-weight: bold;
     color: hsla(0, 0%, 0%, 0.577);
     margin-bottom: 25px;
 }
-.humidityDisplay{
+
+.humidityDisplay {
     font-weight: bold;
     margin-bottom: 25px;
 }
-.descDisplay{
+
+.descDisplay {
     font-style: italic;
     font-weight: bold;
     font-size: 2rem;
 }
-.weatherEmoji{
+
+.weatherEmoji {
     margin: 0;
     font-size: 7.5rem;
 }
-.errorMessage{
+
+.errorMessage {
     font-size: 2.5rem;
     font-weight: bold;
     color: hsla(0, 0%, 0%, 0.456);
 }
-.timeDisplay {
 
+.timeDisplay {
     position: fixed;
     top: 20px;
     left: 20px;
     margin: 0;
     font-size: 1.5rem;
-    color: white;
+    color: rgb(255, 255, 255);
     font-weight: bold;
+    z-index: 1;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+
+@media (max-width: 768px) {
+    .weatherForm {
+        flex-direction: column;
+        align-items: center;
+        padding: 20px 0;
+    }
+
+    .cityInput {
+        font-size: 1.2rem;
+        width: 90%;
+        max-width: 320px;
+    }
+
+    button[type="submit"] {
+        font-size: 1.2rem;
+        width: 90%;
+        max-width: 320px;
+    }
+
+    .card {
+        padding: 30px 20px;
+        min-width: unset;
+        width: 90%;
+    }
+
+    .cityDisplay,
+    .tempDisplay {
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+    }
+
+    .descDisplay {
+        font-size: 1.5rem;
+    }
+
+    .weatherEmoji {
+        font-size: 5rem;
+    }
+
+    .errorMessage {
+        font-size: 1.8rem;
+    }
+
+    .timeDisplay {
+        font-size: 1.2rem;
+        top: 10px;
+        left: 10px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .card {
+        padding: 60px;
+        min-width: 400px;
+    }
+
+    .cityDisplay,
+    .tempDisplay {
+        font-size: 4rem;
+    }
+
+    .weatherEmoji {
+        font-size: 8.5rem;
+    }
 }
